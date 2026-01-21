@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct ConnectMentibusApp: App {
+    @AppStorage("hasCompletedOnboarding_8173") private var hasCompletedOnboarding = false
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if hasCompletedOnboarding {
+                MainView()
+            } else {
+                OnboardingView()
+            }
         }
     }
 }
