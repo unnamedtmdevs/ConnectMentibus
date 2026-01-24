@@ -17,6 +17,8 @@ class DataService: ObservableObject {
     @Published var messages: [Message] = []
     @Published var comments: [Comment] = []
     @Published var conversations: [Conversation] = []
+    @Published var reports: [Report] = []
+    @Published var blockedUsers: [BlockedUser] = []
     
     private let userKey = "connectmentibus_user_8173"
     private let communitiesKey = "connectmentibus_communities_8173"
@@ -24,6 +26,8 @@ class DataService: ObservableObject {
     private let messagesKey = "connectmentibus_messages_8173"
     private let commentsKey = "connectmentibus_comments_8173"
     private let conversationsKey = "connectmentibus_conversations_8173"
+    private let reportsKey = "connectmentibus_reports_8173"
+    private let blockedUsersKey = "connectmentibus_blocked_8173"
     
     private init() {
         loadData()
@@ -58,6 +62,14 @@ class DataService: ObservableObject {
         if let encoded = try? JSONEncoder().encode(conversations) {
             UserDefaults.standard.set(encoded, forKey: conversationsKey)
         }
+        
+        if let encoded = try? JSONEncoder().encode(reports) {
+            UserDefaults.standard.set(encoded, forKey: reportsKey)
+        }
+        
+        if let encoded = try? JSONEncoder().encode(blockedUsers) {
+            UserDefaults.standard.set(encoded, forKey: blockedUsersKey)
+        }
     }
     
     func loadData() {
@@ -90,6 +102,16 @@ class DataService: ObservableObject {
            let decoded = try? JSONDecoder().decode([Conversation].self, from: data) {
             conversations = decoded
         }
+        
+        if let data = UserDefaults.standard.data(forKey: reportsKey),
+           let decoded = try? JSONDecoder().decode([Report].self, from: data) {
+            reports = decoded
+        }
+        
+        if let data = UserDefaults.standard.data(forKey: blockedUsersKey),
+           let decoded = try? JSONDecoder().decode([BlockedUser].self, from: data) {
+            blockedUsers = decoded
+        }
     }
     
     func resetAllData() {
@@ -99,7 +121,10 @@ class DataService: ObservableObject {
         UserDefaults.standard.removeObject(forKey: messagesKey)
         UserDefaults.standard.removeObject(forKey: commentsKey)
         UserDefaults.standard.removeObject(forKey: conversationsKey)
+        UserDefaults.standard.removeObject(forKey: reportsKey)
+        UserDefaults.standard.removeObject(forKey: blockedUsersKey)
         UserDefaults.standard.removeObject(forKey: "hasCompletedOnboarding_8173")
+        UserDefaults.standard.removeObject(forKey: "hasAcceptedTerms_8173")
         
         currentUser = nil
         communities = []
@@ -107,6 +132,84 @@ class DataService: ObservableObject {
         messages = []
         comments = []
         conversations = []
+        reports = []
+        blockedUsers = []
+    }
+    
+    // MARK: - Moderation Functions
+    
+    func reportContent(contentType: ReportContentType, contentId: UUID, reason: ReportReason, description: String) {
+        guard let user = currentUser else { return }
+        
+        let report = Report(
+            reporterId: user.id,
+            reporterName: user.displayName,
+            contentType: contentType,
+            contentId: contentId,
+            reason: reason,
+            description: description
+        )
+        
+        reports.append(report)
+        saveData()
+        
+        // Simulate moderation - auto-remove content with multiple reports
+        let contentReports = reports.filter { $0.contentId == contentId && $0.status == .pending }
+        if contentReports.count >= 3 {
+            autoModerateContent(contentId: contentId, contentType: contentType)
+        }
+    }
+    
+    func blockUser(userId: UUID, userName: String, reason: String = "") {
+        guard let currentUser = currentUser else { return }
+        
+        let block = BlockedUser(
+            blockerId: currentUser.id,
+            blockedUserId: userId,
+            blockedUserName: userName,
+            reason: reason
+        )
+        
+        blockedUsers.append(block)
+        
+        // Remove all content from blocked user from feeds
+        posts.removeAll { $0.authorId == userId }
+        comments.removeAll { $0.authorId == userId }
+        messages.removeAll { $0.senderId == userId || $0.receiverId == userId }
+        conversations.removeAll { $0.participantId == userId }
+        
+        saveData()
+    }
+    
+    func isUserBlocked(userId: UUID) -> Bool {
+        guard let currentUser = currentUser else { return false }
+        return blockedUsers.contains { $0.blockerId == currentUser.id && $0.blockedUserId == userId }
+    }
+    
+    private func autoModerateContent(contentId: UUID, contentType: ReportContentType) {
+        switch contentType {
+        case .post:
+            posts.removeAll { $0.id == contentId }
+        case .comment:
+            comments.removeAll { $0.id == contentId }
+        case .message:
+            messages.removeAll { $0.id == contentId }
+        case .user:
+            // Ban user - remove all their content
+            if let userId = reports.first(where: { $0.contentId == contentId })?.contentId {
+                posts.removeAll { $0.authorId == userId }
+                comments.removeAll { $0.authorId == userId }
+            }
+        }
+        
+        // Mark reports as action taken
+        for i in reports.indices {
+            if reports[i].contentId == contentId {
+                reports[i].status = .actionTaken
+            }
+        }
+        
+        saveData()
     }
     
     // MARK: - Sample Data

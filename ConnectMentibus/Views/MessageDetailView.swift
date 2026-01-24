@@ -13,8 +13,12 @@ struct MessageDetailView: View {
     
     @State private var messageText = ""
     @State private var showInsights = false
+    @State private var showBlockAlert = false
+    @State private var showReportSheet = false
+    @Environment(\.presentationMode) var presentationMode
     
     let brandColor = Color(hex: "147B45")
+    let dataService = DataService.shared
     
     var messages: [Message] {
         messagingViewModel.getMessagesForConversation(conversation.participantId)
@@ -81,9 +85,51 @@ struct MessageDetailView: View {
         .background(Color(hex: "F5F5F5"))
         .navigationTitle(conversation.participantName)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Menu {
+                    Button(action: {
+                        showReportSheet = true
+                    }) {
+                        Label("Report User", systemImage: "flag")
+                    }
+                    
+                    Button(role: .destructive, action: {
+                        showBlockAlert = true
+                    }) {
+                        Label("Block User", systemImage: "hand.raised.fill")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                        .foregroundColor(brandColor)
+                }
+            }
+        }
         .onAppear {
             messagingViewModel.markAsRead(conversationId: conversation.id)
         }
+        .alert(isPresented: $showBlockAlert) {
+            Alert(
+                title: Text("Block \(conversation.participantName)?"),
+                message: Text("You won't receive messages from this user and their content will be removed from your feed. This action will notify the developer."),
+                primaryButton: .destructive(Text("Block")) {
+                    blockUser()
+                },
+                secondaryButton: .cancel()
+            )
+        }
+        .sheet(isPresented: $showReportSheet) {
+            ReportView(contentType: .user, contentId: conversation.participantId)
+        }
+    }
+    
+    func blockUser() {
+        dataService.blockUser(
+            userId: conversation.participantId,
+            userName: conversation.participantName,
+            reason: "Blocked from messages"
+        )
+        presentationMode.wrappedValue.dismiss()
     }
     
     func isCurrentUserMessage(_ message: Message) -> Bool {

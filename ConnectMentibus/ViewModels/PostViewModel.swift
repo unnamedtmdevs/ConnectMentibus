@@ -23,8 +23,16 @@ class PostViewModel: ObservableObject {
             .assign(to: &$comments)
     }
     
-    func createPost(communityId: UUID, communityName: String, content: String) {
-        guard let user = dataService.currentUser else { return }
+    func createPost(communityId: UUID, communityName: String, content: String) -> ContentValidationResult {
+        guard let user = dataService.currentUser else {
+            return .invalid("User not found")
+        }
+        
+        // Validate content
+        let validation = ProfanityFilter.shared.validateContent(content)
+        if !validation.isAllowed {
+            return validation
+        }
         
         let post = Post(
             authorId: user.id,
@@ -36,6 +44,8 @@ class PostViewModel: ObservableObject {
         
         dataService.posts.insert(post, at: 0)
         dataService.saveData()
+        
+        return .valid
     }
     
     func addReaction(to postId: UUID, type: ReactionType) {
@@ -55,8 +65,16 @@ class PostViewModel: ObservableObject {
         dataService.saveData()
     }
     
-    func addComment(to postId: UUID, content: String) {
-        guard let user = dataService.currentUser else { return }
+    func addComment(to postId: UUID, content: String) -> ContentValidationResult {
+        guard let user = dataService.currentUser else {
+            return .invalid("User not found")
+        }
+        
+        // Validate content
+        let validation = ProfanityFilter.shared.validateContent(content)
+        if !validation.isAllowed {
+            return validation
+        }
         
         let comment = Comment(
             postId: postId,
@@ -73,6 +91,8 @@ class PostViewModel: ObservableObject {
         }
         
         dataService.saveData()
+        
+        return .valid
     }
     
     func getCommentsForPost(_ postId: UUID) -> [Comment] {

@@ -207,12 +207,14 @@ struct CreatePostSheet: View {
                 Spacer()
                 
                 Button(action: {
-                    postViewModel.createPost(
+                    let result = postViewModel.createPost(
                         communityId: community.id,
                         communityName: community.name,
                         content: postContent
                     )
-                    isPresented = false
+                    if result.isAllowed {
+                        isPresented = false
+                    }
                 }) {
                     Text("Post")
                         .font(.headline)

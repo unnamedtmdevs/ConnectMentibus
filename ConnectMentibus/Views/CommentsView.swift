@@ -115,13 +115,16 @@ struct CommentsView: View {
     }
     
     func addComment() {
-        postViewModel.addComment(to: post.id, content: newComment)
-        newComment = ""
+        let result = postViewModel.addComment(to: post.id, content: newComment)
+        if result.isAllowed {
+            newComment = ""
+        }
     }
 }
 
 struct CommentRow: View {
     let comment: Comment
+    @State private var showReportSheet = false
     let brandColor = Color(hex: "147B45")
     
     var body: some View {
@@ -146,6 +149,14 @@ struct CommentRow: View {
                     Text(timeAgo(from: comment.timestamp))
                         .font(.caption)
                         .foregroundColor(.gray)
+                    
+                    Button(action: {
+                        showReportSheet = true
+                    }) {
+                        Image(systemName: "ellipsis")
+                            .foregroundColor(.gray)
+                            .font(.caption)
+                    }
                 }
                 
                 Text(comment.content)
@@ -153,6 +164,9 @@ struct CommentRow: View {
                     .foregroundColor(.primary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+        }
+        .sheet(isPresented: $showReportSheet) {
+            ReportView(contentType: .comment, contentId: comment.id)
         }
     }
     

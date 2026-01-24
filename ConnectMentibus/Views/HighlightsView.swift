@@ -97,6 +97,7 @@ struct HighlightPostCard: View {
     let post: Post
     @EnvironmentObject var postViewModel: PostViewModel
     @State private var showComments = false
+    @State private var showReportSheet = false
     
     let brandColor = Color(hex: "147B45")
     
@@ -121,6 +122,14 @@ struct HighlightPostCard: View {
                 Text(timeAgo(from: post.timestamp))
                     .font(.caption)
                     .foregroundColor(.gray)
+                
+                Button(action: {
+                    showReportSheet = true
+                }) {
+                    Image(systemName: "ellipsis")
+                        .foregroundColor(.gray)
+                        .font(.caption)
+                }
             }
             
             // Author info
@@ -200,6 +209,9 @@ struct HighlightPostCard: View {
             .sheet(isPresented: $showComments) {
                 CommentsView(post: post)
                     .environmentObject(postViewModel)
+            }
+            .sheet(isPresented: $showReportSheet) {
+                ReportView(contentType: .post, contentId: post.id)
             }
         }
         .padding()

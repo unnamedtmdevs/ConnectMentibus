@@ -68,6 +68,7 @@ struct PostCard: View {
     @EnvironmentObject var postViewModel: PostViewModel
     @State private var showComments = false
     @State private var selectedReaction: ReactionType?
+    @State private var showReportSheet = false
     
     let brandColor = Color(hex: "147B45")
     
@@ -109,6 +110,14 @@ struct PostCard: View {
                     Image(systemName: "star.fill")
                         .foregroundColor(.yellow)
                         .font(.caption)
+                }
+                
+                Button(action: {
+                    showReportSheet = true
+                }) {
+                    Image(systemName: "ellipsis")
+                        .foregroundColor(.gray)
+                        .font(.title3)
                 }
             }
             
@@ -162,6 +171,9 @@ struct PostCard: View {
             .sheet(isPresented: $showComments) {
                 CommentsView(post: post)
                     .environmentObject(postViewModel)
+            }
+            .sheet(isPresented: $showReportSheet) {
+                ReportView(contentType: .post, contentId: post.id)
             }
         }
         .padding()

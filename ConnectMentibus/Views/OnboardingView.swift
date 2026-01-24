@@ -42,20 +42,28 @@ struct OnboardingView: View {
                 
                 TabView(selection: $currentPage) {
                     // Welcome Page
-                    welcomePage
-                        .tag(0)
+                    ScrollView {
+                        welcomePage
+                    }
+                    .tag(0)
                     
                     // Features Page
-                    featuresPage
-                        .tag(1)
+                    ScrollView {
+                        featuresPage
+                    }
+                    .tag(1)
                     
                     // Username Page
-                    usernamePage
-                        .tag(2)
+                    ScrollView {
+                        usernamePage
+                    }
+                    .tag(2)
                     
                     // Interests Page
-                    interestsPage
-                        .tag(3)
+                    ScrollView {
+                        interestsPage
+                    }
+                    .tag(3)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .animation(.easeInOut, value: currentPage)
