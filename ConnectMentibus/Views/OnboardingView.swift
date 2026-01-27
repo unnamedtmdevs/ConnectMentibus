@@ -82,16 +82,16 @@ struct OnboardingView: View {
                 .foregroundColor(brandColor)
             
             Text("Welcome to")
-                .font(.title2)
-                .foregroundColor(.gray)
+                .font(.system(size: 20))
+                .foregroundColor(Color(white: 0.4))
             
             Text("ConnectMentibus")
                 .font(.system(size: 36, weight: .bold))
                 .foregroundColor(brandColor)
             
             Text("Join communities that match your interests and connect with like-minded people")
-                .font(.body)
-                .foregroundColor(.gray)
+                .font(.system(size: 16))
+                .foregroundColor(Color(white: 0.3))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
             
@@ -189,8 +189,8 @@ struct OnboardingView: View {
             
             VStack(alignment: .leading, spacing: 15) {
                 Text("Username")
-                    .font(.subheadline)
-                    .foregroundColor(.gray)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(Color(white: 0.4))
                 
                 TextField("Enter username", text: $username)
                     .textFieldStyle(.plain)
@@ -200,8 +200,8 @@ struct OnboardingView: View {
                     .autocapitalization(.none)
                 
                 Text("Display Name")
-                    .font(.subheadline)
-                    .foregroundColor(.gray)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(Color(white: 0.4))
                     .padding(.top, 10)
                 
                 TextField("Enter display name", text: $displayName)
@@ -250,8 +250,8 @@ struct OnboardingView: View {
                 .foregroundColor(brandColor)
             
             Text("Select at least 3 topics you're passionate about")
-                .font(.body)
-                .foregroundColor(.gray)
+                .font(.system(size: 15))
+                .foregroundColor(Color(white: 0.35))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
             
@@ -320,12 +320,12 @@ struct FeatureRow: View {
             
             VStack(alignment: .leading, spacing: 5) {
                 Text(title)
-                    .font(.headline)
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(.primary)
                 
                 Text(description)
-                    .font(.subheadline)
-                    .foregroundColor(.gray)
+                    .font(.system(size: 14))
+                    .foregroundColor(Color(white: 0.35))
             }
         }
     }

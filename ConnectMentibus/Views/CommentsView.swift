@@ -141,28 +141,29 @@ struct CommentRow: View {
             VStack(alignment: .leading, spacing: 5) {
                 HStack {
                     Text(comment.authorName)
-                        .font(.subheadline.weight(.semibold))
+                        .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(.primary)
                     
                     Spacer()
                     
                     Text(timeAgo(from: comment.timestamp))
-                        .font(.caption)
-                        .foregroundColor(.gray)
+                        .font(.system(size: 13))
+                        .foregroundColor(Color(white: 0.45))
                     
                     Button(action: {
                         showReportSheet = true
                     }) {
                         Image(systemName: "ellipsis")
-                            .foregroundColor(.gray)
-                            .font(.caption)
+                            .foregroundColor(Color(white: 0.5))
+                            .font(.system(size: 13))
                     }
                 }
                 
                 Text(comment.content)
-                    .font(.body)
-                    .foregroundColor(.primary)
+                    .font(.system(size: 15))
+                    .foregroundColor(Color(white: 0.1))
                     .fixedSize(horizontal: false, vertical: true)
+                    .lineSpacing(2)
             }
         }
         .sheet(isPresented: $showReportSheet) {

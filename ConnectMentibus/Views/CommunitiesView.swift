@@ -139,21 +139,21 @@ struct CommunityCard: View {
             
             VStack(alignment: .leading, spacing: 5) {
                 Text(community.name)
-                    .font(.headline)
+                    .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(.primary)
                 
                 Text(community.description)
-                    .font(.subheadline)
-                    .foregroundColor(.gray)
+                    .font(.system(size: 14))
+                    .foregroundColor(Color(white: 0.35))
                     .lineLimit(2)
                 
                 HStack(spacing: 5) {
                     Image(systemName: "person.2.fill")
-                        .font(.caption)
+                        .font(.system(size: 12))
                     Text("\(community.memberCount) members")
-                        .font(.caption)
+                        .font(.system(size: 12))
                 }
-                .foregroundColor(.gray)
+                .foregroundColor(Color(white: 0.45))
             }
             
             Spacer()

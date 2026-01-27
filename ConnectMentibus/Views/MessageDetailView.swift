@@ -157,16 +157,16 @@ struct MessageBubble: View {
             
             VStack(alignment: isCurrentUser ? .trailing : .leading, spacing: 4) {
                 Text(message.content)
-                    .font(.body)
-                    .foregroundColor(isCurrentUser ? .white : .primary)
+                    .font(.system(size: 16))
+                    .foregroundColor(isCurrentUser ? .white : Color(white: 0.1))
                     .padding(.horizontal, 15)
                     .padding(.vertical, 10)
                     .background(isCurrentUser ? brandColor : Color.white)
                     .cornerRadius(18)
                 
                 Text(formatTime(message.timestamp))
-                    .font(.caption2)
-                    .foregroundColor(.gray)
+                    .font(.system(size: 12))
+                    .foregroundColor(Color(white: 0.45))
                     .padding(.horizontal, 5)
             }
             .frame(maxWidth: 260, alignment: isCurrentUser ? .trailing : .leading)

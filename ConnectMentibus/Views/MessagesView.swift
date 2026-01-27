@@ -103,20 +103,20 @@ struct ConversationRow: View {
             VStack(alignment: .leading, spacing: 5) {
                 HStack {
                     Text(conversation.participantName)
-                        .font(.headline)
+                        .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(.primary)
                     
                     Spacer()
                     
                     Text(timeAgo(from: conversation.lastMessageTime))
-                        .font(.caption)
-                        .foregroundColor(.gray)
+                        .font(.system(size: 14))
+                        .foregroundColor(Color(white: 0.45))
                 }
                 
                 HStack {
                     Text(conversation.lastMessage)
-                        .font(.subheadline)
-                        .foregroundColor(.gray)
+                        .font(.system(size: 15))
+                        .foregroundColor(Color(white: 0.35))
                         .lineLimit(1)
                     
                     Spacer()

@@ -30,12 +30,12 @@ struct HighlightsView: View {
                             
                             VStack(alignment: .leading, spacing: 5) {
                                 Text("Community Highlights")
-                                    .font(.title2.bold())
+                                    .font(.system(size: 22, weight: .bold))
                                     .foregroundColor(.primary)
                                 
                                 Text("Trending posts from your communities")
-                                    .font(.subheadline)
-                                    .foregroundColor(.gray)
+                                    .font(.system(size: 14))
+                                    .foregroundColor(Color(white: 0.4))
                             }
                             
                             Spacer()
@@ -143,41 +143,44 @@ struct HighlightPostCard: View {
                             .foregroundColor(brandColor)
                     )
                 
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(post.authorName)
-                        .font(.headline)
-                        .foregroundColor(.primary)
-                    
-                    Text(post.communityName)
-                        .font(.subheadline)
-                        .foregroundColor(brandColor)
-                }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(post.authorName)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(.primary)
+                
+                Text(post.communityName)
+                    .font(.system(size: 14))
+                    .foregroundColor(brandColor)
+            }
                 
                 Spacer()
             }
             
             // Content
             Text(post.content)
-                .font(.body)
-                .foregroundColor(.primary)
+                .font(.system(size: 16))
+                .foregroundColor(Color(white: 0.1))
                 .fixedSize(horizontal: false, vertical: true)
+                .lineSpacing(3)
             
             // Stats
             HStack(spacing: 25) {
                 HStack(spacing: 5) {
                     Image(systemName: "heart.fill")
                         .foregroundColor(.red)
+                        .font(.system(size: 14))
                     Text("\(totalReactions)")
-                        .font(.subheadline)
-                        .foregroundColor(.gray)
+                        .font(.system(size: 14))
+                        .foregroundColor(Color(white: 0.4))
                 }
                 
                 HStack(spacing: 5) {
                     Image(systemName: "bubble.left.fill")
                         .foregroundColor(brandColor)
+                        .font(.system(size: 14))
                     Text("\(post.commentCount)")
-                        .font(.subheadline)
-                        .foregroundColor(.gray)
+                        .font(.system(size: 14))
+                        .foregroundColor(Color(white: 0.4))
                 }
             }
             

@@ -51,12 +51,12 @@ struct FeedView: View {
                 .padding(.top, 100)
             
             Text("No Posts Yet")
-                .font(.title2.weight(.semibold))
+                .font(.system(size: 22, weight: .semibold))
                 .foregroundColor(.primary)
             
             Text("Join communities to see posts in your feed")
-                .font(.body)
-                .foregroundColor(.gray)
+                .font(.system(size: 16))
+                .foregroundColor(Color(white: 0.4))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
         }
@@ -87,20 +87,20 @@ struct PostCard: View {
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(post.authorName)
-                        .font(.headline)
+                        .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.primary)
                     
                     HStack(spacing: 5) {
                         Text(post.communityName)
-                            .font(.subheadline)
+                            .font(.system(size: 14))
                             .foregroundColor(brandColor)
                         
                         Text("•")
-                            .foregroundColor(.gray)
+                            .foregroundColor(Color(white: 0.5))
                         
                         Text(timeAgo(from: post.timestamp))
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
+                            .font(.system(size: 14))
+                            .foregroundColor(Color(white: 0.45))
                     }
                 }
                 
@@ -123,9 +123,10 @@ struct PostCard: View {
             
             // Content
             Text(post.content)
-                .font(.body)
-                .foregroundColor(.primary)
+                .font(.system(size: 16))
+                .foregroundColor(Color(white: 0.1))
                 .fixedSize(horizontal: false, vertical: true)
+                .lineSpacing(3)
             
             // Reactions
             HStack(spacing: 15) {
@@ -141,8 +142,8 @@ struct PostCard: View {
                             let count = post.reactionCount(type: reactionType)
                             if count > 0 {
                                 Text("\(count)")
-                                    .font(.caption)
-                                    .foregroundColor(.gray)
+                                    .font(.system(size: 13))
+                                    .foregroundColor(Color(white: 0.4))
                             }
                         }
                         .padding(.horizontal, 8)
@@ -162,11 +163,11 @@ struct PostCard: View {
             }) {
                 HStack(spacing: 5) {
                     Image(systemName: "bubble.left")
-                        .font(.subheadline)
+                        .font(.system(size: 15))
                     Text("\(post.commentCount) Comments")
-                        .font(.subheadline)
+                        .font(.system(size: 15))
                 }
-                .foregroundColor(.gray)
+                .foregroundColor(Color(white: 0.4))
             }
             .sheet(isPresented: $showComments) {
                 CommentsView(post: post)
